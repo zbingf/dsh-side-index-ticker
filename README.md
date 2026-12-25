@@ -50,6 +50,19 @@ A股成交额走单独的宿主端同源接口 `GET /dsh-index-ticker/turnover`�
 
 ## 安装 / 卸载
 
-- 安装：插件管理 → 添加本地插件，选择本目录（`plugin-src/dsh-side-index-ticker`）。
+- 从 GitHub 直接安装（已在 DSH 0.3.0-rc.5 验证，Git 源拉取的是纯 JS 源码，无需构建）：
+
+  ```bash
+  dsh plugin --profile web add github:zbingf/dsh-side-index-ticker
+  ```
+
+  需要固定版本时在末尾加 `#<完整 commit sha>`：
+
+  ```bash
+  dsh plugin --profile web add github:zbingf/dsh-side-index-ticker#<commit-sha>
+  ```
+
+  安装后重启 DSH Web（或按插件管理提示重载）即可看到侧边行情。
+- 也可以先 `git clone https://github.com/zbingf/dsh-side-index-ticker.git`，再通过插件管理 → 添加本地插件，选择克隆目录。
 - 配置（含品种、样式、小框模式、隐藏块大小、可拖动开关与停靠位置）保存在浏览器 localStorage 的 `dsh-side-index-ticker.config.v2` 键中（旧 `v1` 会自动迁移并补上默认 COMEX黄金）；卸载插件不会删除，重新安装后沿用。
 - 设置入口位于 DSH 设置弹窗的左侧导航（section id：`dsh-side-index-ticker-settings`，通过 `settings.section` 插槽注册）。
