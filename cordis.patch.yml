@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-side-index-ticker
+      name: '@local/dsh-side-index-ticker'

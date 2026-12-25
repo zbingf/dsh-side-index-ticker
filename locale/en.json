@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "侧边行情",
+    "description": "侧边行情 — side-docked floating market ticker for A-share indices and COMEX gold (defaults: SSE Composite, STAR 50, COMEX gold). One labelled marker block per instrument; Shaded block and Baseline bar styles; multiple data sources with automatic fallback; the marker group is draggable to either left or right edge at any height and marker size is adjustable. Clicking a block shows only that instrument's quote in a compact box (Simple/Detailed modes). Configure in DSH Settings under 侧边行情. Optional A-share turnover monitor: combined real-time Shanghai + Shenzhen + Beijing turnover, click the 额 marker for the breakdown and prior-day comparison."
+  }
+}

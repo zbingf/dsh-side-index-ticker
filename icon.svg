@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="dsit-block-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0433f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#e0433f" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="dsit-block-bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0433f" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#e0433f"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="9" width="13" height="4" rx="2" fill="#247bbf" fill-opacity="0.55"/>
+  <rect x="5" y="16" width="17" height="4" rx="2" fill="#247bbf" fill-opacity="0.8"/>
+  <rect x="5" y="23" width="10" height="4" rx="2" fill="#247bbf" fill-opacity="0.4"/>
+  <rect x="24" y="7" width="7" height="9" rx="3.5" fill="url(#dsit-block-top)"/>
+  <rect x="24" y="18" width="7" height="11" rx="3.5" fill="url(#dsit-block-bottom)"/>
+</svg>
