@@ -30,6 +30,7 @@ window.__ModuleLoader__.load({
       ],
       depthMaxPct: 3,
       turnoverEnabled: true,
+      showMarkers: true,
       quoteMode: 'simple',
       markerStyle: 'block',
       draggable: true,
@@ -100,6 +101,8 @@ window.__ModuleLoader__.load({
       markerStyleNote: '柱状水线：方块中间横线为 0% 基准，红柱向上表示上涨、绿柱向下表示下跌，柱越长涨跌幅越大；柱体与水线为背景，单字保持居中不变。方块底色：整个方块由灰白随涨跌幅度渐变到红色或绿色',
       markerSizeLabel: '隐藏块大小',
       markerSizeNote: '默认 20×22 px；调整宽度后高度、单字字号与柱状水线会按比例缩放，范围 14–48',
+      showMarkersLabel: '显示侧边栏隐藏块',
+      showMarkersNote: '关闭后不显示侧边栏的所有隐藏块（包括成交额「额」块）；品种、样式与停靠位置等配置会保留，重新勾选并保存即可恢复显示',
       draggableLabel: '可拖动',
       draggableNote: '勾选后可直接拖动隐藏块组到界面左侧或右侧的任意高度；松手吸附到最近一侧并记住位置',
       save: '保存',
@@ -174,6 +177,8 @@ window.__ModuleLoader__.load({
       markerStyleNote: 'Baseline bar: a horizontal 0% line across the middle; red bars rise for gains and green bars fall for losses, with bar length growing with the change. The bar and baseline sit behind the centered single-character label. Shaded block: the whole block shifts from gray-white into deeper red or green as the change grows.',
       markerSizeLabel: 'Hidden block size',
       markerSizeNote: 'Default 20×22 px. Height, label font size and baseline bar scale with width; range 14–48.',
+      showMarkersLabel: 'Show sidebar markers',
+      showMarkersNote: 'When unchecked, all sidebar marker blocks (including the turnover marker) are hidden. Instruments, style and position are kept; check again and save to restore them.',
       draggableLabel: 'Draggable',
       draggableNote: 'When checked, drag the hidden block group to the left or right edge at any height. It snaps to the nearest side and remembers the position.',
       save: 'Save',
@@ -290,6 +295,7 @@ window.__ModuleLoader__.load({
         indices: DEFAULT_CONFIG.indices.map((item) => ({ ...item })),
         depthMaxPct: DEFAULT_CONFIG.depthMaxPct,
         turnoverEnabled: DEFAULT_CONFIG.turnoverEnabled,
+        showMarkers: DEFAULT_CONFIG.showMarkers,
         quoteMode: DEFAULT_CONFIG.quoteMode,
         markerStyle: DEFAULT_CONFIG.markerStyle,
         draggable: DEFAULT_CONFIG.draggable,
@@ -316,6 +322,7 @@ window.__ModuleLoader__.load({
       const maxPct = Number(input.depthMaxPct);
       if (Number.isFinite(maxPct)) out.depthMaxPct = Math.round(Math.min(20, Math.max(0.5, maxPct)) * 100) / 100;
       if (typeof input.turnoverEnabled === 'boolean') out.turnoverEnabled = input.turnoverEnabled;
+      if (typeof input.showMarkers === 'boolean') out.showMarkers = input.showMarkers;
       if (input.quoteMode === 'detailed' || input.quoteMode === 'simple') out.quoteMode = input.quoteMode;
       if (input.markerStyle === 'bar' || input.markerStyle === 'block') out.markerStyle = input.markerStyle;
       if (typeof input.draggable === 'boolean') out.draggable = input.draggable;
@@ -645,6 +652,10 @@ window.__ModuleLoader__.load({
           document.removeEventListener('visibilitychange', onVisibility);
         };
       }, [turnoverEnabled]);
+
+      useEffect(() => {
+        if (config.showMarkers === false) setActiveSecid(null);
+      }, [config.showMarkers]);
 
       useEffect(() => {
         if (!activeSecid) return;
@@ -993,6 +1004,10 @@ window.__ModuleLoader__.load({
       };
       const rootClass = `dsit-root${displaySide === 'left' ? ' is-left' : ''}${config.draggable ? ' is-draggable' : ''}${dragging ? ' is-dragging' : ''}`;
 
+      if (config.showMarkers === false) {
+        return h(React.Fragment, null, h('style', { key: 'style' }, CSS));
+      }
+
       return h(
         React.Fragment,
         null,
@@ -1036,6 +1051,7 @@ window.__ModuleLoader__.load({
         })),
         depthMaxPct: String(config.depthMaxPct),
         turnoverEnabled: config.turnoverEnabled !== false,
+        showMarkers: config.showMarkers !== false,
         quoteMode: config.quoteMode === 'detailed' ? 'detailed' : 'simple',
         markerStyle: config.markerStyle === 'block' ? 'block' : 'bar',
         draggable: config.draggable !== false,
@@ -1139,6 +1155,7 @@ window.__ModuleLoader__.load({
           indices,
           depthMaxPct: Math.round(maxPct * 100) / 100,
           turnoverEnabled: draft.turnoverEnabled !== false,
+          showMarkers: draft.showMarkers !== false,
           quoteMode: draft.quoteMode === 'detailed' ? 'detailed' : 'simple',
           markerStyle: draft.markerStyle === 'block' ? 'block' : 'bar',
           draggable: draft.draggable !== false,
@@ -1250,6 +1267,22 @@ window.__ModuleLoader__.load({
               ),
             ),
             h('div', { className: 'dsit-note' }, t('markerStyleNote')),
+            h('div', { className: 'dsit-field' },
+              h('label', { className: 'dsit-switch' },
+                h('input', {
+                  type: 'checkbox',
+                  checked: draft.showMarkers !== false,
+                  'aria-label': t('showMarkersLabel'),
+                  onChange: (event) => {
+                    markEdited();
+                    const checked = event.target.checked;
+                    setDraft((prev) => (prev ? { ...prev, showMarkers: checked } : prev));
+                  },
+                }),
+                h('span', null, t('showMarkersLabel')),
+              ),
+            ),
+            h('div', { className: 'dsit-note' }, t('showMarkersNote')),
             h('div', { className: 'dsit-field' },
               h('label', { className: 'dsit-switch' },
                 h('input', {
